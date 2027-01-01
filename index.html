@@ -2215,6 +2215,15 @@ function draw(){
  ctx.shadowColor='rgba(58,23,0,.30)';ctx.shadowBlur=6;ctx.shadowOffsetY=5;
  ctx.drawImage(foil,12,1191,1176,252);
  }else ctx.fillText('FELIZ 2027',600,1379,1050);
+ ctx.setTransform(1,0,0,1,0,0);
+ ctx.shadowColor='transparent';ctx.shadowBlur=ctx.shadowOffsetY=0;
+ const team=clubMain.value && clubsExact[clubMain.value];
+ const bg=team ? team.frame : selectedGradient && selectedGradient[selectedGradient.length-1] || color.value;
+ const [r,g,b]=bg.match(/[a-f0-9]{2}/gi)?.slice(0,3).map(v=>parseInt(v,16)) || [0,0,0];
+ ctx.fillStyle=bg.toLowerCase()==='#ffffff'?'#895600':(.299*r+.587*g+.114*b>156?'#212121':'#ffffff');
+ ctx.font='700 23px Montserrat,Arial,sans-serif';
+ ctx.textAlign='right';ctx.textBaseline='alphabetic';
+ ctx.fillText('lula13.online',1050,1342);
  }finally{ctx.restore()}
 }
 function drawPortrait(){
